@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduManager Information System | Nigeria's School Management Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1a7a4a;
+      --green-light: #27ae70;
+      --green-bright: #2ecc71;
+      --green-pale: #eafaf1;
+      --dark: #0d1f16;
+      --dark2: #172a1e;
+      --white: #ffffff;
+      --off-white: #f7fdf9;
+      --gray: #6b7c74;
+      --gray-light: #d4e8db;
+      --gold: #f0a500;
+      --shadow: 0 4px 32px rgba(26,122,74,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 68px;
+      background: rgba(13,31,22,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46,204,113,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--white);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--green-bright), var(--green));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-bright); }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a { cursor: pointer; }
+    .dropdown-menu {
+      display: none;
+      position: absolute; top: calc(100% + 12px); right: 0;
+      background: var(--dark2);
+      border: 1px solid rgba(46,204,113,0.2);
+      border-radius: 10px;
+      min-width: 180px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .nav-dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-menu a {
+      display: block; padding: 0.7rem 1.2rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.15s;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover { background: rgba(46,204,113,0.12); color: var(--green-bright) !important; }
+
+    .btn-nav {
+      background: linear-gradient(135deg, var(--green-bright), var(--green));
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: opacity 0.2s, transform 0.2s !important;
+    }
+    .btn-nav:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 5vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(46,204,113,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 80% at 10% 80%, rgba(26,122,74,0.18) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(46,204,113,0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(46,204,113,0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(46,204,113,0.12);
+      border: 1px solid rgba(46,204,113,0.3);
+      border-radius: 99px;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--green-bright); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    h1 .accent { color: var(--green-bright); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--green-bright) 0%, var(--green) 100%);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(46,204,113,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,204,113,0.45); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.4); }
+
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 90px 5vw; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ===== FEATURES ===== */
+    #features { background: var(--off-white); }
+    .features-header { margin-bottom: 3.5rem; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green-bright), var(--green));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .feature-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+    .feature-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.65; }
+    .feature-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .feature-list li { font-size: 0.85rem; color: var(--gray); display: flex; align-items: flex-start; gap: 6px; }
+    .feature-list li::before { content: '✓'; color: var(--green-bright); font-weight: 700; flex-shrink: 0; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+    .about-content {}
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--dark);
+      border-radius: 20px;
+      padding: 2.5rem;
+      color: white;
+    }
+    .about-card-main h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .about-card-main p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+    .cert-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(46,204,113,0.15);
+      border: 1px solid rgba(46,204,113,0.3);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green-bright);
+      margin-bottom: 1.5rem;
+    }
+    .about-badges {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .badge-item {
+      background: var(--green-pale);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ===== STEPS ===== */
+    #steps { background: var(--dark); }
+    #steps h2 { color: var(--white); }
+    #steps .section-label { color: var(--green-bright); }
+    #steps .section-sub { color: rgba(255,255,255,0.55); }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      margin-top: 3rem;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .step-card:hover { background: rgba(46,204,113,0.07); }
+    .step-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba(46,204,113,0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .step-card p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* ===== PRICING ===== */
+    #pricing { background: var(--off-white); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem; margin-top: 3rem; max-width: 800px;
+    }
+    .price-card {
+      background: var(--white);
+      border: 2px solid var(--gray-light);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .price-card.featured {
+      border-color: var(--green);
+      background: var(--dark);
+    }
+    .price-card.featured h3,
+    .price-card.featured .price-amount,
+    .price-card.featured .price-period { color: var(--white); }
+    .price-card.featured .price-feature { color: rgba(255,255,255,0.65) !important; }
+    .price-card.featured .price-feature::before { color: var(--green-bright) !important; }
+
+    .price-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    .price-card.featured .price-label { color: var(--green-bright); }
+    .price-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .price-amount {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1;
+    }
+    .price-currency { font-size: 1.5rem; font-weight: 600; vertical-align: top; margin-top: 4px; display: inline-block; }
+    .price-period {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+      margin-top: 0.3rem;
+    }
+    .price-divider { border: none; border-top: 1px solid var(--gray-light); margin: 1.5rem 0; }
+    .price-card.featured .price-divider { border-color: rgba(255,255,255,0.1); }
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+    .price-feature {
+      font-size: 0.88rem;
+      color: var(--gray);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .price-feature::before { content: '✓'; color: var(--green-bright); font-weight: 700; flex-shrink: 0; }
+
+    .btn-price {
+      display: block; width: 100%; text-align: center;
+      padding: 0.85rem;
+      border-radius: 10px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-price-outline {
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+    .btn-price-outline:hover { background: var(--green); color: var(--white); }
+    .btn-price-solid {
+      background: linear-gradient(135deg, var(--green-bright), var(--green));
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(46,204,113,0.3);
+    }
+    .btn-price-solid:hover { box-shadow: 0 8px 24px rgba(46,204,113,0.45); transform: translateY(-1px); }
+
+    /* ===== FAQ ===== */
+    #faq { background: var(--white); }
+    .faq-list { max-width: 720px; margin-top: 2.5rem; }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 0;
+      cursor: pointer;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      user-select: none;
+    }
+    .faq-q:hover { color: var(--green); }
+    .faq-icon {
+      width: 24px; height: 24px;
+      background: var(--green-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      color: var(--green);
+      flex-shrink: 0;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--green); color: white; }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s;
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.25rem; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--dark); }
+    #contact h2 { color: var(--white); }
+    #contact .section-label { color: var(--green-bright); }
+    #contact .section-sub { color: rgba(255,255,255,0.5); }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem;
+      margin-top: 3rem; align-items: start;
+    }
+    .contact-info {}
+    .contact-info p { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 2rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .contact-item-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: rgba(46,204,113,0.12);
+      border: 1px solid rgba(46,204,113,0.25);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .contact-item-text { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    .contact-item-text strong { color: var(--white); font-weight: 600; display: block; margin-bottom: 2px; }
+
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.6); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green-bright);
+      background: rgba(46,204,113,0.06);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: var(--dark2); color: white; }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green));
+      border: none;
+      border-radius: 10px;
+      padding: 0.9rem;
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(46,204,113,0.3);
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,204,113,0.45); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #091510;
+      padding: 2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+    .footer-copy a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    .footer-sub { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid, .steps-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="logo-icon">🎓</span>
+    EduManager
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="nav-dropdown">
+      <a href="#">Account ▾</a>
+      <div class="dropdown-menu">
+        <a href="https://login.edumgrsolutions.com/staff.html" target="_blank">👩‍🏫 Teacher / Admin</a>
+        <a href="https://login.edumgrsolutions.com/login.html" target="_blank">🎒 Student</a>
+        <a href="https://login.edumgrsolutions.com/parent.html" target="_blank">👨‍👩‍👧 Parent</a>
+      </div>
+    </li>
+    <li><a href="#" class="btn-nav">Sign Up Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> 2025/2026 Academic Session Now Open</div>
+    <h1>EDUMANAGER<br><span class="accent">Information</span><br>System</h1>
+    <p class="hero-sub">Nigeria's fastest emerging School Management platform — connecting administrators, teachers, students, and parents on one comprehensive, cloud-based system.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">🚀 Get Started Free</a>
+      <a href="#features" class="btn-outline">View Features →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">NDPC</div>
+        <div class="stat-label">Registered &amp; Certified</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Unlimited Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">School Types Supported</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Customer Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header reveal">
+    <div class="section-label">What we offer</div>
+    <h2>Everything Your School Needs</h2>
+    <p class="section-sub">A full suite of tools designed to streamline every operation — from academic reports to fee management.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <h3>Academic Reports</h3>
+      <p>Generate comprehensive performance reports at every level with ease.</p>
+      <ul class="feature-list">
+        <li>Subject sheet report generation</li>
+        <li>Academic performance reporting</li>
+        <li>Termly &amp; session broadsheets</li>
+        <li>Customized academic report generation</li>
+      </ul>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📈</div>
+      <h3>Performance Tracking</h3>
+      <p>Monitor student and teacher progress throughout the academic year.</p>
+      <ul class="feature-list">
+        <li>Track improvements in student performance</li>
+        <li>Teacher efficiency tracking</li>
+        <li>Termly CBT examination process</li>
+      </ul>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🖥️</div>
+      <h3>CBT Examinations</h3>
+      <p>Run real-time computer-based tests for students with full management tools.</p>
+      <ul class="feature-list">
+        <li>Real-time exam management</li>
+        <li>Instant result computation</li>
+        <li>Customizable question banks</li>
+      </ul>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🏫</div>
+      <h3>Classroom Management</h3>
+      <p>Organize classrooms, students, and teacher information in one place.</p>
+      <ul class="feature-list">
+        <li>Manage classrooms &amp; streams</li>
+        <li>Student information profiles</li>
+        <li>Teacher information management</li>
+      </ul>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">💰</div>
+      <h3>School Fees Management</h3>
+      <p>Full financial oversight from admissions to expenditure reporting.</p>
+      <ul class="feature-list">
+        <li>Account office management</li>
+        <li>Admission &amp; enrollment</li>
+        <li>Payment &amp; expenditure reports</li>
+        <li>Inventory management</li>
+      </ul>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">👨‍👩‍👧</div>
+      <h3>Parent Access Portal</h3>
+      <p>Keep parents engaged and informed with a dedicated access portal.</p>
+      <ul class="feature-list">
+        <li>Real-time result access</li>
+        <li>Direct school chat</li>
+        <li>Fee payment notifications</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-content reveal">
+      <div class="section-label">Who we are</div>
+      <h2>Built for Nigerian Schools</h2>
+      <p class="section-sub" style="margin-bottom:1.75rem;">
+        Welcome to the future of school administration. EduManager is a comprehensive, cloud-based School Management Information System (SMIS) designed to streamline and simplify every aspect of your institution's operations.
+      </p>
+      <p class="section-sub">
+        More than just software, EduManager is your school's new digital backbone — connecting administrators, teachers, students, and parents on one unified platform. With our coverage across Nigeria, we are positioned to offer stable and quality service to schools nationwide.
+      </p>
+      <div class="about-badges">
+        <div class="badge-item">🏛️ NDPC Registered</div>
+        <div class="badge-item">🇳🇬 Nigeria-Wide Coverage</div>
+        <div class="badge-item">☁️ Cloud-Based</div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card-main">
+        <div class="cert-badge">✅ Official Certification</div>
+        <h3>Government Recognized Platform</h3>
+        <p>Approved, certified, and registered with the Nigerian Data Protection Commission (NDPC). Registration ID: <strong style="color:var(--green-bright)">NDPC/DCP/00935</strong></p>
+        <p style="margin-top:1rem;">Official school management technology consultant to Government and Private schools across Nigeria.</p>
+        <div style="margin-top:1.75rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <div style="background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.2);border-radius:10px;padding:0.8rem 1.2rem;">
+            <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.4rem;color:#2ecc71;">EIS</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:2px;">Education Quality<br>Assurance</div>
+          </div>
+          <div style="background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.2);border-radius:10px;padding:0.8rem 1.2rem;">
+            <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.4rem;color:#f0a500;">SMIS</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:2px;">School Mgmt<br>Info System</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="reveal">
+    <div class="section-label">Getting started</div>
+    <h2>Set Up in 3 Easy Steps</h2>
+    <p class="section-sub">Get your school live on EduManager quickly and easily with our guided onboarding process.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <h3>Register Your School</h3>
+      <p>Fill up the required information on sign-up and verify your school's account. Simple, quick, and secure.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <h3>Set Up Your School</h3>
+      <p>Add classrooms, management staff, teachers, sessions, students, and other details to fully profile your institution.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <h3>Deploy &amp; Go Live</h3>
+      <p>Your school is ready for use by management, teachers, parents, and students — all on one powerful platform.</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;" class="reveal">
+    <a href="#pricing" class="btn-primary">Sign Up and Enjoy One Term FREE →</a>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <div class="section-label">Pricing</div>
+    <h2>Transparent, Affordable Plans</h2>
+    <p class="section-sub">No hidden charges. No student limits. Just powerful school management at a fair price.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-label">Recurring</div>
+      <h3>School Recurrent Billing</h3>
+      <div class="price-amount"><span class="price-currency">₦</span>50,000</div>
+      <div class="price-period">per term / per school</div>
+      <hr class="price-divider" />
+      <ul class="price-features">
+        <li class="price-feature">One-time student ID generation</li>
+        <li class="price-feature">Report tracking &amp; generation</li>
+        <li class="price-feature">Real-time computer-based CBT exams</li>
+        <li class="price-feature">Parent access portal</li>
+        <li class="price-feature">Direct school chat</li>
+        <li class="price-feature">Timely customer care &amp; support</li>
+      </ul>
+      <a href="#" class="btn-price btn-price-outline">Get Started</a>
+    </div>
+    <div class="price-card featured reveal">
+      <div class="price-label">One-Time</div>
+      <h3>One-Time Sign Up Fee</h3>
+      <div class="price-amount"><span class="price-currency">₦</span>250,000</div>
+      <div class="price-period">one-off payment</div>
+      <hr class="price-divider" />
+      <ul class="price-features">
+        <li class="price-feature">School account creation</li>
+        <li class="price-feature">Students &amp; staff profiling</li>
+        <li class="price-feature">Classrooms &amp; admin operations profiling</li>
+        <li class="price-feature">Management &amp; staff training</li>
+        <li class="price-feature">Timely customer care &amp; support</li>
+      </ul>
+      <a href="#" class="btn-price btn-price-solid">Sign Up &amp; Enjoy One Term FREE</a>
+    </div>
+  </div>
+  <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--gray);">* Extra charges apply only for optional features such as bulk SMS. There is no limit on the number of students per school registration.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="reveal">
+    <div class="section-label">FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is EduManager Information System? <span class="faq-icon">+</span></div>
+      <div class="faq-a">EduManager Information System is a cutting-edge School management software platform designed to streamline and optimize the operations of Primary and Secondary Schools. By leveraging advanced technology, EduManager provides a comprehensive suite of tools that address the diverse needs of schools and colleges across Nigeria.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How many students can my school enroll? <span class="faq-icon">+</span></div>
+      <div class="faq-a">There is no limit to the number of students or pupils per school registration. You can enroll as many students as your school requires without any additional charges for student numbers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are there additional charges beyond the listed price? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes, extra charges apply for optional features such as bulk SMS and other exclusive features. However, these are not compulsory — the core platform is fully functional without them.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is EduManager officially certified in Nigeria? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes. EduManager is approved, certified, and registered with the Nigerian Data Protection Commission (NDPC), Registration ID: NDPC/DCP/00935. We are also an official school management technology consultant to Government and Private schools across Nigeria.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does EduManager support nursery schools? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes! EduManager is designed to support Nursery, Primary, and Secondary schools. The system is flexible enough to handle the unique requirements of each school type.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get in touch</div>
+    <h2>Contact Us</h2>
+    <p class="section-sub">Have questions or ready to get started? Reach out and our team will get back to you promptly.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p>We're here to help you set up and get the most out of EduManager Information System for your school.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌍</div>
+        <div class="contact-item-text">
+          <strong>Coverage</strong>
+          Nationwide coverage across Nigeria — Government and Private Schools.
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🔒</div>
+        <div class="contact-item-text">
+          <strong>Data Protection</strong>
+          NDPC Registered — ID: NDPC/DCP/00935
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🏢</div>
+        <div class="contact-item-text">
+          <strong>Parent Company</strong>
+          Subsidiary of i-Tec247 Limited
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">💬</div>
+        <div class="contact-item-text">
+          <strong>Support</strong>
+          Timely customer care &amp; support for all registered schools.
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="e.g. Emeka" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="e.g. Okafor" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>School Name</label>
+        <input type="text" placeholder="e.g. Sunrise Academy" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="principal@school.edu.ng" />
+      </div>
+      <div class="form-group">
+        <label>School Type</label>
+        <select>
+          <option value="">Select school type...</option>
+          <option>Nursery School</option>
+          <option>Primary School</option>
+          <option>Secondary School</option>
+          <option>Combined (Primary &amp; Secondary)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your school and what you need..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit(event)">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">
+    © Copyright 2025 <a href="#">Edumanager Information System Limited</a> — All Rights Reserved
+  </div>
+  <div class="footer-sub">Subsidiary of i-Tec247 Limited &nbsp;|&nbsp; NDPC/DCP/00935</div>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  // Contact form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'linear-gradient(135deg, #27ae70, #1a7a4a)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
